@@ -1,3 +1,22 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+.admin-input {
+  width: 100%;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  background: #111111;
+  padding: 14px 16px;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.admin-input:focus {
+  border-color: #737373;
+}
+
+.admin-input::placeholder {
+  color: #525252;
+}

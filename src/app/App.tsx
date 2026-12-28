@@ -11,7 +11,23 @@ import {
 } from "lucide-react";
 import logo from "../imports/logo-removebg-preview.png";
 import whatsappIcon from "../imports/whatsapp-icon.png";
-
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router";
+import Portfolio from "./pages/Portfolio";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminProjects from "./pages/admin/AdminProjects";
+import AdminProjectForm from "./pages/admin/AdminProjectForm";
+import AdminArticles from "./pages/admin/AdminArticles";
+import AdminArticleForm from "./pages/admin/AdminArticleForm";
+import OracleOfWisdom from "./pages/OracleOfWisdom";
+import AdminSubscribers from "./pages/admin/AdminSubscribers";
+import AdminNewsletters from "./pages/admin/AdminNewsletters";
+import FeaturedProjects from "./components/FeaturedProjects";
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Icon = ComponentType<{ size?: number; className?: string; strokeWidth?: number; fill?: string }>;
 
@@ -243,17 +259,7 @@ function Hero() {
 
       <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20">
         <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.45 }}
-            className="inline-flex items-center gap-2.5 bg-[#122E24] border border-[#9BE53A]/20 rounded-full px-4 py-1.5 mb-8"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#9BE53A] animate-pulse" />
-            <span className="text-[11px] text-[#9BE53A] font-bold tracking-widest uppercase">
-              Nigeria&apos;s Premium Software Agency
-            </span>
-          </motion.div>
+         
 
           <motion.h1
             initial={{ opacity: 0, y: 36 }}
@@ -266,15 +272,7 @@ function Hero() {
             {" "}Businesses.
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="text-[#A7B2AD] text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10"
-          >
-            We design modern websites and custom software that help businesses attract customers,
-            increase credibility, automate operations and grow faster.
-          </motion.p>
+         
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -375,7 +373,7 @@ function WhyWebsites() {
     <Reveal id="about" className="py-20 sm:py-28 bg-[#e7e7db]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-14">
-          <SectionLabel text="Why Your Business Needs a Website" />
+         
           <motion.h2
             variants={fadeUp}
             className="text-[#28292b] text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight"
@@ -395,9 +393,7 @@ function WhyWebsites() {
               variants={fadeUp}
               className="bg-[#071E16] border border-[#9BE53A]/8 rounded-2xl p-6 hover:border-[#9BE53A]/25 transition-all duration-300 group"
             >
-              <div className="w-10 h-10 bg-[#9BE53A]/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#9BE53A]/20 transition-colors">
-                <Icon size={20} className="text-[#9BE53A]" />
-              </div>
+             
               <h3 className="text-[#F8FAFC] font-bold text-base mb-2">{title}</h3>
               <p className="text-[#A7B2AD] text-sm leading-relaxed">{body}</p>
             </motion.div>
@@ -466,7 +462,7 @@ function Services() {
         <motion.div variants={fadeUp} className="mt-12 text-center">
           <button
             onClick={() => go("#contact")}
-            className="inline-flex items-center gap-2.5 bg-[#9BE53A] text-[#071E16] px-8 py-4 rounded-xl font-bold hover:bg-[#B8F35A] transition-colors shadow-[0_4px_20px_rgba(155,229,58,0.25)]"
+            className="inline-flex items-center gap-2.5  text-white y-4  font-bold  transition-colors "
           >
             Discuss Your Project <ArrowRight size={17} />
           </button>
@@ -1169,40 +1165,76 @@ function CTABanner() {
 function Footer() {
   const year = new Date().getFullYear();
 
+  const exploreLinks = [
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Oracle of Wisdom", href: "/oracle-of-wisdom" },
+    { label: "Admin Dashboard", href: "/admin" },
+  ];
+
   return (
-    <footer className="bg-[#071E16] border-t border-[#9BE53A]/10 pt-14 pb-8" style={GRID_BG}>
+    <footer
+      className="bg-[#071E16] border-t border-[#9BE53A]/10 pt-14 pb-8"
+      style={GRID_BG}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+          {/* BRAND */}
           <div className="lg:col-span-2">
             <button onClick={() => go("#home")} className="mb-5 block">
               <img src={logo} alt="OctaDevs" className="h-14 w-auto" />
             </button>
+
             <p className="text-[#A7B2AD] text-sm leading-relaxed max-w-xs mb-6">
-              Nigeria&apos;s premium software agency. We build websites and custom software that help businesses
-              attract customers and grow faster.
+              Nigeria&apos;s premium software agency. We build websites and
+              custom software that help businesses attract customers and
+              grow faster.
             </p>
+
             <div className="flex flex-col gap-2.5">
-              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#A7B2AD] hover:text-[#9BE53A] text-sm transition-colors">
+              <a
+                href={WA_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-[#A7B2AD] hover:text-[#9BE53A] text-sm transition-colors"
+              >
                 <img
-    src={whatsappIcon}
-    alt="WhatsApp"
-     className="w-6 h-4"
-  /> 07039312869 (WhatsApp)
+                  src={whatsappIcon}
+                  alt="WhatsApp"
+                  className="w-6 h-4"
+                />
+                07039312869 (WhatsApp)
               </a>
-              <a href={`tel:${PHONE_NUM}`} className="flex items-center gap-2 text-[#A7B2AD] hover:text-[#9BE53A] text-sm transition-colors">
-                <Phone size={15} className="text-[#9BE53A]" /> {PHONE_NUM}
+
+              <a
+                href={`tel:${PHONE_NUM}`}
+                className="flex items-center gap-2 text-[#A7B2AD] hover:text-[#9BE53A] text-sm transition-colors"
+              >
+                <Phone size={15} className="text-[#9BE53A]" />
+                {PHONE_NUM}
               </a>
-              <a href={`mailto:${EMAIL_ADDR}`} className="flex items-center gap-2 text-[#A7B2AD] hover:text-[#9BE53A] text-sm transition-colors">
-                <Mail size={15} className="text-[#9BE53A]" /> {EMAIL_ADDR}
+
+              <a
+                href={`mailto:${EMAIL_ADDR}`}
+                className="flex items-center gap-2 text-[#A7B2AD] hover:text-[#9BE53A] text-sm transition-colors"
+              >
+                <Mail size={15} className="text-[#9BE53A]" />
+                {EMAIL_ADDR}
               </a>
+
               <span className="flex items-center gap-2 text-[#A7B2AD] text-sm">
-                <MapPin size={15} className="text-[#9BE53A]" /> Awka, Anambra State, Nigeria
+                <MapPin size={15} className="text-[#9BE53A]" />
+                Awka, Anambra State, Nigeria
               </span>
             </div>
           </div>
 
+          {/* QUICK LINKS */}
           <div>
-            <h4 className="text-[#F8FAFC] font-bold text-sm mb-5">Quick Links</h4>
+            <h4 className="text-[#F8FAFC] font-bold text-sm mb-5">
+              Quick Links
+            </h4>
+
             <ul className="space-y-3">
               {NAV.map((n) => (
                 <li key={n.label}>
@@ -1217,10 +1249,41 @@ function Footer() {
             </ul>
           </div>
 
+          {/* EXPLORE */}
           <div>
-            <h4 className="text-[#F8FAFC] font-bold text-sm mb-5">Services</h4>
+            <h4 className="text-[#F8FAFC] font-bold text-sm mb-5">
+              Explore
+            </h4>
+
             <ul className="space-y-3">
-              {["Business Websites", "School Portals", "Hotel Booking", "Restaurant Sites", "Church Websites", "Custom Software"].map((s) => (
+              {exploreLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-[#A7B2AD] hover:text-[#9BE53A] text-sm transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* SERVICES */}
+          <div>
+            <h4 className="text-[#F8FAFC] font-bold text-sm mb-5">
+              Services
+            </h4>
+
+            <ul className="space-y-3">
+              {[
+                "Business Websites",
+                "School Portals",
+                "Hotel Booking",
+                "Restaurant Sites",
+                "Church Websites",
+                "Custom Software",
+              ].map((s) => (
                 <li key={s}>
                   <button
                     onClick={() => go("#services")}
@@ -1232,14 +1295,18 @@ function Footer() {
               ))}
             </ul>
           </div>
+
         </div>
 
+        {/* BOTTOM BAR */}
         <div className="border-t border-[#9BE53A]/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[#A7B2AD] text-xs">
             &copy; {year} OctaDevs. All rights reserved.
           </p>
+
           <p className="text-[#A7B2AD] text-xs">
-            Built with precision &middot; Awka, Nigeria &middot; Serving clients nationwide
+            Built with precision &middot; Awka, Nigeria &middot; Serving
+            clients nationwide
           </p>
         </div>
       </div>
@@ -1247,25 +1314,76 @@ function Footer() {
   );
 }
 
-// ─── App ──────────────────────────────────────────────────────────────────────
+
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#071E16] antialiased">
-      <Header />
-      <FloatingWA />
-      <Hero />
-      <TrustBar />
-      <WhyWebsites />
-      <Services />
-      <Industries />
-      <Features />
-      <Process />
-      <WhyOctaDevs />
-      <Recommender />
-      <FAQ />
-      <Contact />
-      <CTABanner />
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {/* Main website */}
+        <Route
+          path="/"
+          element={
+            <div className="min-h-screen bg-[#071E16] antialiased">
+              <Header />
+              <FloatingWA />
+              <Hero />
+              <TrustBar />
+              <WhyWebsites />
+              <Services />
+              <Industries />
+              <Features />
+              <Process />
+             <WhyOctaDevs />
+<FeaturedProjects />
+<Recommender />
+              <FAQ />
+              <Contact />
+              <CTABanner />
+              <Footer />
+            </div>
+          }
+        />
+
+        {/* Personal portfolio */}
+        <Route path="/portfolio" element={<Portfolio />} />
+
+        {/* Admin */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/projects" element={<AdminProjects />} />
+        <Route
+  path="/admin/projects/new"
+  element={<AdminProjectForm />}
+/>
+
+<Route
+  path="/admin/projects/:id"
+  element={<AdminProjectForm />}
+/>
+<Route path="/admin/articles" element={<AdminArticles />} />
+<Route
+  path="/admin/articles/new"
+  element={<AdminArticleForm />}
+/>
+<Route
+  path="/admin/subscribers"
+  element={<AdminSubscribers />}
+/>
+<Route
+  path="/admin/newsletters"
+  element={<AdminNewsletters />}
+/>
+
+<Route
+  path="/admin/articles/:id"
+  element={<AdminArticleForm />}
+/>
+<Route path="/oracle-of-wisdom" element={<OracleOfWisdom />} />
+
+        {/* Unknown routes */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
