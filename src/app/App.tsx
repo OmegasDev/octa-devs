@@ -33,6 +33,17 @@ type Icon = ComponentType<{ size?: number; className?: string; strokeWidth?: num
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const PHONE_NUM = "08065660391";
+
+const trackWhatsAppClick = (location: string) => {
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", "whatsapp_click", {
+      event_category: "engagement",
+      event_label: location,
+      button_location: location,
+    });
+  }
+};
+
 const WA_LINK = `https://wa.me/2347039312869?text=${encodeURIComponent("Hi OctaDevs! I'd like to discuss a website project for my business.")}`;
 const EMAIL_ADDR = "hello@octadevs.com";
 
@@ -154,18 +165,22 @@ function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3">
-          <a
-            href={WA_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-[#9BE53A] text-sm font-semibold hover:text-[#B8F35A] transition-colors"
-          >
-            <img
+          
+<a
+  href={WA_LINK}
+  target="_blank"
+  rel="noopener noreferrer"
+  onClick={() => trackWhatsAppClick("header_link")}
+  className="flex items-center gap-1.5 text-[#9BE53A] text-sm font-semibold hover:text-[#B8F35A] transition-colors"
+>
+  <img
     src={whatsappIcon}
     alt="WhatsApp"
-     className="w-8 h-6"
-  /> WhatsApp
-          </a>
+    className="w-8 h-6"
+  />
+  WhatsApp
+</a>
+
           <button
             onClick={() => go("#contact")}
             className="bg-[#9BE53A] hover:bg-[#B8F35A] text-[#071E16] px-5 py-2.5 rounded-lg text-sm font-bold transition-colors"
@@ -224,7 +239,7 @@ function Header() {
   );
 }
 
-// ─── Floating WhatsApp ────────────────────────────────────────────────────────
+
 function FloatingWA() {
   return (
     <a
@@ -232,17 +247,19 @@ function FloatingWA() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
+      onClick={() => trackWhatsAppClick("floating_button")}
       className="fixed bottom-5 right-4 z-50 flex items-center gap-2 bg-[#25D366] text-white px-4 py-3 rounded-full font-bold text-sm shadow-[0_4px_20px_rgba(37,211,102,0.45)] hover:shadow-[0_4px_32px_rgba(37,211,102,0.65)] hover:scale-105 transition-all duration-200"
     >
       <img
-    src={whatsappIcon}
-    alt="WhatsApp"
-     className="w-8 h-6"
-  />
+        src={whatsappIcon}
+        alt="WhatsApp"
+        className="w-8 h-6"
+      />
       Chat Now
     </a>
   );
 }
+
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 function Hero() {
