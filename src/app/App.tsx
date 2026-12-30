@@ -28,6 +28,7 @@ import OracleOfWisdom from "./pages/OracleOfWisdom";
 import AdminSubscribers from "./pages/admin/AdminSubscribers";
 import AdminNewsletters from "./pages/admin/AdminNewsletters";
 import FeaturedProjects from "./components/FeaturedProjects";
+import AdminIdeaVault from "./pages/admin/AdminIdeaVault";
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Icon = ComponentType<{ size?: number; className?: string; strokeWidth?: number; fill?: string }>;
 
@@ -1391,7 +1392,10 @@ export default function App() {
   path="/admin/newsletters"
   element={<AdminNewsletters />}
 />
-
+<Route
+  path="/admin/idea-vault"
+  element={<AdminIdeaVault />}
+/>
 <Route
   path="/admin/articles/:id"
   element={<AdminArticleForm />}

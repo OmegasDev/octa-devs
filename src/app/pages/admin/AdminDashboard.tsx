@@ -299,6 +299,20 @@ export default function AdminDashboard() {
                   Open newsletters →
                 </p>
               </button>
+
+              {/* Idea Vault */}
+              <button
+                onClick={() => navigate("/admin/idea-vault")}
+                className="rounded-xl border border-neutral-800 bg-neutral-950 p-7 text-left transition hover:border-neutral-500"
+              >
+                <h3 className="text-xl font-semibold">Idea Vault</h3>
+                <p className="mt-2 text-sm text-neutral-500">
+                  Capture industry insights, document website features and save screenshot references.
+                </p>
+                <p className="mt-6 text-sm font-semibold">
+                  Open Idea Vault →
+                </p>
+              </button>
             </div>
           </>
         )}
